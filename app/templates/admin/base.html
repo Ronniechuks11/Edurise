@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101B2D">
+  <title>{{ page_title|default('EduRise Admin') }}</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+<header class="admin-top">
+  <div class="admin-top-left">
+    {% if current_user.is_authenticated %}<button class="sidebar-toggle" type="button" aria-label="Toggle navigation" data-sidebar-toggle>☰</button>{% endif %}
+    <a href="{{ url_for('public.home') }}" class="admin-brand"><span class="admin-brand-mark">E</span><span>EduRise <small>BUSINESS WORKSPACE</small></span></a>
+  </div>
+  {% if current_user.is_authenticated %}
+  <div class="admin-top-tools">
+    {% if 'crm' in admin_permissions %}<form class="global-search" action="{{ url_for('admin.enquiries') }}" method="get"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search enquiries…" aria-label="Search enquiries"><kbd>↵</kbd></form>{% endif %}
+    <a class="top-icon-link" href="{{ url_for('admin.notifications') }}" aria-label="Notifications">♢{% if unread_notifications %}<i>{{ unread_notifications }}</i>{% endif %}</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark appearance" aria-pressed="false" title="Change appearance">◐</button>
+    <div class="admin-user-menu"><span class="user-avatar">{{ current_user.username[:1]|upper }}</span><span class="user-meta">{{ current_user.username }}<small>{{ admin_role_label }}</small></span><a href="{{ url_for('admin.settings') }}" aria-label="Account settings">⌄</a></div>
+    <form action="{{ url_for('admin.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="top-signout" type="submit">Sign out ↗</button></form>
+  </div>
+  {% endif %}
+</header>
+{% if current_user.is_authenticated %}
+<div class="admin-shell" data-admin-shell>
+  <aside class="admin-sidebar" data-admin-sidebar>
+    <span class="sidebar-label">WORKSPACE</span>
+    <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}"><span>◫</span>Overview</a>
+    {% if 'crm' in admin_permissions %}<a href="{{ url_for('admin.enquiries') }}" class="{% if request.endpoint in ['admin.enquiries','admin.enquiry_detail','admin.enquiry_export'] %}active{% endif %}"><span>▤</span>CRM & enquiries</a>{% endif %}
+    {% if 'portfolio' in admin_permissions %}<a href="{{ url_for('admin.projects') }}" class="{% if request.endpoint in ['admin.projects','admin.project_form','admin.media_library'] %}active{% endif %}"><span>▧</span>Portfolio & media</a>{% endif %}
+    {% if 'marketing' in admin_permissions %}
+      <span class="sidebar-label sidebar-section-label">MARKETING</span>
+      <a href="{{ url_for('admin.subscribers') }}" class="{% if request.endpoint == 'admin.subscribers' %}active{% endif %}"><span>◎</span>Subscribers</a>
+      <a href="{{ url_for('admin.campaigns') }}" class="{% if request.endpoint in ['admin.campaigns','admin.campaign_new','admin.campaign_confirm','admin.campaign_detail'] %}active{% endif %}"><span>✉</span>Email campaigns</a>
+      <a href="{{ url_for('admin.email_templates') }}" class="{% if request.endpoint in ['admin.email_templates','admin.email_template_form'] %}active{% endif %}"><span>▣</span>Email templates</a>
+      <a href="{{ url_for('admin.automations') }}" class="{% if request.endpoint in ['admin.automations','admin.automation_form'] %}active{% endif %}"><span>⟳</span>Automations</a>
+    {% endif %}
+    {% if 'reports' in admin_permissions %}<span class="sidebar-label sidebar-section-label">INSIGHTS</span><a href="{{ url_for('admin.reports') }}" class="{% if request.endpoint == 'admin.reports' %}active{% endif %}"><span>⌁</span>Reports</a>{% endif %}
+    <span class="sidebar-label sidebar-section-label">ACCOUNT</span>
+    <a href="{{ url_for('admin.notifications') }}" class="{% if request.endpoint == 'admin.notifications' %}active{% endif %}"><span>♢</span>Notifications{% if unread_notifications %}<b class="sidebar-unread">{{ unread_notifications }}</b>{% endif %}</a>
+    {% if 'team' in admin_permissions %}<a href="{{ url_for('admin.team') }}" class="{% if request.endpoint == 'admin.team' %}active{% endif %}"><span>♙</span>Team & access</a>{% endif %}
+    {% if 'settings' in admin_permissions %}<a href="{{ url_for('admin.settings') }}" class="{% if request.endpoint == 'admin.settings' %}active{% endif %}"><span>⚙</span>Settings</a>{% endif %}
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-status"><span class="status-led"></span><span>Private workspace<small>Session protected</small></span></div>
+    <a href="{{ url_for('public.home') }}" target="_blank" rel="noopener" class="sidebar-public-link"><span>↗</span>View public website</a>
+  </aside>
+{% endif %}
+<main class="admin-main {% if not current_user.is_authenticated %}admin-main-login{% endif %}">
+  <div class="admin-flashes">{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="admin-flash admin-flash-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}</div>
+  {% if current_user.is_authenticated %}<nav class="admin-breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('admin.dashboard') }}">Workspace</a><span>›</span><span>{{ page_title|default('Overview')|replace(' | EduRise Admin','') }}</span></nav>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% if current_user.is_authenticated %}</div>{% endif %}
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body></html>

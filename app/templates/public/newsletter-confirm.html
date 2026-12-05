@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% set page_title = 'Confirm newsletter subscription | EduRise' %}
+{% block content %}
+<section class="section-shell" style="min-height:55vh;display:grid;place-items:center;padding-top:90px;padding-bottom:90px">
+  <div class="content-narrow" style="max-width:620px;text-align:center">
+    <span class="section-kicker">ONE LAST STEP</span>
+    <h1>Confirm your <em>subscription.</em></h1>
+    <p>Confirm that <strong>{{ email }}</strong> should receive occasional EduRise newsletter updates.</p>
+    <form method="post" style="margin:25px auto;max-width:360px">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button button-dark" type="submit">Confirm subscription</button>
+    </form>
+    <p style="font-size:13px;color:#727c8c">This confirmation link is valid for 48 hours.</p>
+  </div>
+</section>
+{% endblock %}

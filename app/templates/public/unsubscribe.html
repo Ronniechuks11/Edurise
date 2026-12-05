@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% set page_title = 'Newsletter preferences | EduRise' %}
+{% block content %}
+<section class="section-shell" style="min-height:55vh;display:grid;place-items:center;padding-top:90px;padding-bottom:90px">
+  <div class="content-narrow" style="max-width:620px;text-align:center">
+    {% if subscription_confirmed %}
+      <span class="section-kicker">SUBSCRIPTION CONFIRMED</span>
+      <h1>Welcome to <em>EduRise.</em></h1>
+      <p>Your email address has been confirmed. You are now subscribed to EduRise marketing updates.</p>
+    {% elif unsubscribed %}
+      <span class="section-kicker">PREFERENCES UPDATED</span>
+      <h1>You're <em>unsubscribed.</em></h1>
+      <p>Your email address has been removed from future EduRise marketing campaigns. You may still receive messages directly related to an enquiry you submitted.</p>
+    {% elif token_invalid %}
+      <span class="section-kicker">LINK UNAVAILABLE</span>
+      <h1>This link is <em>not valid.</em></h1>
+      <p>The unsubscribe link may have expired or already been removed. You can use the email-address form below to update your preferences.</p>
+    {% elif token %}
+      <span class="section-kicker">NEWSLETTER PREFERENCES</span>
+      <h1>Unsubscribe from <em>EduRise updates?</em></h1>
+      <p>Confirm to stop marketing newsletters being sent to {{ subscriber_email }}.</p>
+      <form method="post" style="margin:25px auto;max-width:360px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-dark" type="submit">Confirm unsubscribe</button>
+      </form>
+    {% else %}
+      <span class="section-kicker">NEWSLETTER PREFERENCES</span>
+      <h1>Update your <em>preferences.</em></h1>
+      <p>Enter the email address used for your EduRise newsletter subscription.</p>
+      <form method="post" style="margin:25px auto;max-width:420px;text-align:left">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="unsubscribe-email">Email address</label>
+        <input id="unsubscribe-email" type="email" name="email" required maxlength="254" autocomplete="email" style="width:100%;padding:14px;border:1px solid #ddd;margin:8px 0 16px">
+        <button class="button button-dark" type="submit">Unsubscribe</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<header class="site-header" data-header>
+  <a class="brand" href="{{ url_for('public.home') }}" aria-label="{{ business_name }} home">
+    <span class="brand-mark"><span></span><span></span><span></span></span>
+    <span class="brand-word">{% if business_name|lower == 'edurise' %}edu<span>rise</span>{% else %}{{ business_name }}{% endif %}<small>School Digital Growth</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+    <span></span><span></span>
+  </button>
+  <nav class="primary-nav" id="primary-navigation" data-nav>
+    <a href="{{ url_for('public.home') }}"{% if request.endpoint == 'public.home' %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ url_for('public.solutions') }}"{% if request.endpoint == 'public.solutions' %} aria-current="page"{% endif %}>Solutions</a>
+    <a href="{{ url_for('public.new_school_launch') }}"{% if request.endpoint == 'public.new_school_launch' %} aria-current="page"{% endif %}>New School Launch</a>
+    <a href="{{ url_for('public.school_growth') }}"{% if request.endpoint == 'public.school_growth' %} aria-current="page"{% endif %}>School Growth</a>
+    <a href="{{ url_for('public.our_work') }}"{% if request.endpoint in ['public.our_work', 'public.project_detail'] %} aria-current="page"{% endif %}>Our Work</a>
+    <a href="{{ url_for('public.about') }}"{% if request.endpoint == 'public.about' %} aria-current="page"{% endif %}>About Us</a>
+    <a href="{{ url_for('public.contact') }}"{% if request.endpoint == 'public.contact' %} aria-current="page"{% endif %}>Contact</a>
+  </nav>
+  <a class="button button-lime header-cta" href="{{ url_for('public.contact') }}">Let's Build Your School <span class="arrow">↗</span></a>
+</header>

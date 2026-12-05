@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="{{ page_description|default(business_name ~ ' helps schools in Nigeria build professional digital foundations through school branding, websites, admissions systems, digital marketing and school technology.') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ business_name }}">
+  <meta property="og:title" content="{{ page_title|default(business_name ~ ' — Digital Foundations. Stronger Schools.') }}">
+  <meta property="og:description" content="{{ page_description|default('Professional digital foundations for schools. Build your school identity, connect with parents and prepare to grow.') }}">
+  <meta property="og:image" content="{{ url_for('static', filename='images/students-together.jpg', _external=True) }}">
+  <title>{{ page_title|default(business_name ~ ' — Digital Foundations. Stronger Schools.') }}</title>
+  <link rel="canonical" href="{{ request.base_url }}">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='images/edurise-mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ body_class|default('') }}{% if site_announcement %} has-site-announcement{% endif %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% if site_announcement %}<div class="site-announcement" role="status">{{ site_announcement }}</div>{% endif %}
+  {% include 'partials/header.html' %}
+  <main id="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack wrap" aria-live="polite">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'partials/footer.html' %}
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
