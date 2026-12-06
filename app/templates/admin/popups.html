@@ -1,0 +1,45 @@
+{% extends 'admin/base.html' %}
+{% set page_title = 'Website Popups | EduRise Admin' %}
+{% block content %}
+<div class="admin-page-heading popup-page-heading">
+  <div><span class="admin-eyebrow">EDURISE / PUBLIC ANNOUNCEMENTS</span><h1>Website <em>popups.</em></h1><p>Create, schedule and manage announcements displayed across the public website.</p></div>
+  <a class="admin-primary-button" href="{{ url_for('admin.popup_new') }}">Create New Popup <span>＋</span></a>
+</div>
+<div class="admin-notice popup-management-note"><strong>One announcement at a time.</strong> When more than one popup is eligible, the website displays only the most recently updated eligible popup. Drafts, disabled popups and items outside their publication dates remain hidden.</div>
+<section class="admin-panel popup-list-panel">
+  <div class="popup-list-heading"><div><h2>All popups</h2><p>{{ popups|length }} announcement{{ '' if popups|length == 1 else 's' }} in your workspace · times shown in {{ timezone_label }}</p></div></div>
+  <div class="admin-table-wrap">
+    <table class="admin-table popup-table">
+      <thead><tr><th>Announcement</th><th>Publication</th><th>Display frequency</th><th>Created</th><th>Last updated</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for popup in popups %}
+        <tr>
+          <td class="popup-title-cell">
+            <div class="popup-title-wrap">
+              {% if popup.image_path %}<img src="{{ url_for('static', filename=popup.image_path) }}" alt="" loading="lazy">{% else %}<span class="popup-no-thumb">E</span>{% endif %}
+              <div><strong>{{ popup.headline }}</strong><small>{{ popup.description|truncate(88) }}</small></div>
+            </div>
+          </td>
+          <td><span class="popup-status popup-status-{{ popup.publication_status|lower }}">{{ popup.publication_status }}</span>{% if popup.starts_at %}<small class="popup-date-note">Starts {{ format_site_datetime(popup.starts_at) }}</small>{% endif %}</td>
+          <td>{{ {'once_session':'Once per session','once_day':'Once per day','every_visit':'Every visit'}.get(popup.frequency, 'Once per session') }}</td>
+          <td>{{ format_site_datetime(popup.created_at) }}</td>
+          <td>{{ format_site_datetime(popup.updated_at) }}</td>
+          <td class="popup-action-cell">
+            <a href="{{ url_for('admin.popup_edit', popup_id=popup.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin.popup_publication', popup_id=popup.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              {% if popup.is_published %}<input type="hidden" name="action" value="unpublish"><button type="submit" class="popup-action-muted">Unpublish</button>{% else %}<input type="hidden" name="action" value="publish"><button type="submit">Publish</button>{% endif %}
+            </form>
+            <form method="post" action="{{ url_for('admin.popup_delete', popup_id=popup.id) }}" data-confirm="Delete this popup permanently? Its uploaded popup image will also be removed.">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="popup-action-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="table-empty popup-empty">No popups yet. Create your first announcement to publish it on the public website.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

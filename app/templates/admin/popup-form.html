@@ -1,0 +1,82 @@
+{% extends 'admin/base.html' %}
+{% set page_title = ('Edit' if popup else 'Create') ~ ' Website Popup | EduRise Admin' %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">{% endblock %}
+{% block content %}
+<div class="admin-back-row"><a href="{{ url_for('admin.popups') }}">← Website Popups</a></div>
+<div class="admin-page-heading popup-editor-heading">
+  <div><span class="admin-eyebrow">EDURISE / ANNOUNCEMENT EDITOR</span><h1>{{ 'Edit your' if popup else 'Create a' }} popup<em>.</em></h1><p>Design the announcement once. EduRise will display it automatically on public pages.</p></div>
+  {% if popup %}<span class="popup-status popup-status-{{ popup.publication_status|lower }}">{{ popup.publication_status }}</span>{% endif %}
+</div>
+<form class="popup-editor-form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="popup-editor-layout">
+    <div class="popup-editor-fields">
+      <section class="admin-panel popup-editor-panel">
+        <div class="popup-section-heading"><span>01 / CREATIVE ASSET</span><h2>Popup image</h2><p>Use a clear promotional image. The preview preserves its proportions and crops only within the designed frame.</p></div>
+        <div class="popup-image-upload" data-image-upload>
+          <div class="popup-image-upload-preview" data-image-preview-wrap>
+            <img data-image-preview src="{% if popup and popup.image_path %}{{ url_for('static', filename=popup.image_path) }}{% endif %}" alt="Popup image preview" {% if not popup or not popup.image_path %}hidden{% endif %}>
+            <div class="popup-image-placeholder" data-image-placeholder {% if popup and popup.image_path %}hidden{% endif %}><span>＋</span><strong>Upload a promotional image</strong><small>JPEG, PNG or WebP · Max 5 MB</small></div>
+          </div>
+          <div class="popup-image-upload-controls">
+            <label class="popup-file-label" for="popup-image-file">Choose image</label>
+            <input id="popup-image-file" type="file" name="popup_image" accept="image/jpeg,image/png,image/webp" data-popup-image-input>
+            <label class="popup-remove-image"><input type="checkbox" name="remove_image" value="yes" data-remove-image {% if not popup or not popup.image_path %}disabled{% endif %}> Remove current image</label>
+            <small>Recommended: 1200 × 900 px or larger, landscape. Keep important text away from the edges.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel popup-editor-panel">
+        <div class="popup-section-heading"><span>02 / MESSAGE</span><h2>Popup content</h2><p>Write a focused message visitors can understand at a glance.</p></div>
+        <label class="popup-field">Popup headline<input type="text" name="headline" maxlength="140" required placeholder="A new chapter for your school starts here" value="{{ popup.headline if popup else '' }}" data-preview-headline></label>
+        <label class="popup-field">Short description<textarea name="description" rows="3" maxlength="1000" placeholder="Introduce the announcement in one or two clear sentences." data-preview-description>{{ popup.description if popup else '' }}</textarea></label>
+        <label class="popup-field">Additional information <span>Optional</span><textarea name="additional_info" rows="3" maxlength="3000" placeholder="Add a date, a little more context or a supporting detail." data-preview-additional>{{ popup.additional_info if popup else '' }}</textarea></label>
+        <div class="popup-two-fields">
+          <label class="popup-field">Button text <span>Optional</span><input type="text" name="button_text" maxlength="70" placeholder="Explore the programme" value="{{ popup.button_text if popup else '' }}" data-preview-button-text></label>
+          <label class="popup-field">Button destination URL <span>Optional</span><input type="text" name="button_url" maxlength="1000" placeholder="https://example.com or /contact" value="{{ popup.button_url if popup else '' }}"></label>
+        </div>
+        <p class="popup-field-hint">Add both button fields or leave both blank. Use an https:// address or a path beginning with /.</p>
+      </section>
+
+      <section class="admin-panel popup-editor-panel">
+        <div class="popup-section-heading"><span>03 / DISPLAY RULES</span><h2>When it appears</h2><p>Control publication dates, visibility and how often visitors see the announcement. Times use {{ timezone_label }}.</p></div>
+        <div class="popup-two-fields">
+          <label class="popup-field">Scheduled publication <span>Optional</span><input type="datetime-local" name="starts_at" value="{{ starts_value }}"><small>Leave blank to make it eligible as soon as it is published.</small></label>
+          <label class="popup-field">Expiration date <span>Optional</span><input type="datetime-local" name="expires_at" value="{{ expires_value }}"><small>The popup is automatically hidden after this time.</small></label>
+        </div>
+        <label class="popup-field">Visitor display frequency
+          <select name="frequency">{% for value, label in frequencies %}<option value="{{ value }}" {% if (popup and popup.frequency == value) or (not popup and value == 'once_session') %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          <small>Once per session remembers a dismissal until the browser session ends. Once per day remembers it for the current calendar day. Every visit shows it on each new page visit.</small>
+        </label>
+        <label class="popup-enable-toggle"><input type="checkbox" name="is_enabled" value="yes" {% if not popup or popup.is_enabled %}checked{% endif %}><span><strong>Popup enabled</strong><small>Turn this off to hide the announcement without deleting it or changing its draft/published state.</small></span></label>
+      </section>
+      <div class="popup-editor-actions">
+        <a class="admin-secondary-button" href="{{ url_for('admin.popups') }}">Cancel</a>
+        <button class="admin-secondary-button popup-preview-trigger" type="button" data-open-popup-preview>Preview popup ↗</button>
+        <button class="admin-secondary-button" type="submit" name="submit_action" value="draft">Save as draft</button>
+        <button class="admin-primary-button" type="submit" name="submit_action" value="publish">{{ 'Save & publish' if popup and popup.is_published else 'Publish popup' }} ↗</button>
+      </div>
+    </div>
+
+    <aside class="popup-editor-preview-column">
+      <div class="popup-editor-preview-sticky">
+        <div class="popup-preview-heading"><span>LIVE PREVIEW</span><small>Updates as you type</small></div>
+        <div class="popup-live-stage">
+          <article class="popup-preview-card" data-popup-preview-card>
+            <div class="popup-preview-image-wrap" data-preview-image-wrap {% if not popup or not popup.image_path %}hidden{% endif %}><img data-preview-image src="{% if popup and popup.image_path %}{{ url_for('static', filename=popup.image_path) }}{% endif %}" alt=""></div>
+            <div class="popup-preview-copy"><span class="popup-preview-kicker">EDURISE / ANNOUNCEMENT</span><h3 data-preview-headline-copy>{{ popup.headline if popup else 'Your announcement headline' }}</h3><p data-preview-description-copy>{{ popup.description if popup else 'Your short announcement description will appear here.' }}</p><p class="popup-preview-additional" data-preview-additional-copy {% if not popup or not popup.additional_info %}hidden{% endif %}>{{ popup.additional_info if popup else '' }}</p><a href="#" class="popup-preview-action" data-preview-button {% if not popup or not popup.button_text %}hidden{% endif %}><span data-preview-button-copy>{{ popup.button_text if popup else '' }}</span><b>↗</b></a></div>
+            <span class="popup-preview-close-mark" aria-hidden="true">×</span>
+          </article>
+        </div>
+        <p class="popup-preview-footnote">This is a visual preview. The public popup opens after a short delay and follows the visitor frequency you selected.</p>
+      </div>
+    </aside>
+  </div>
+</form>
+<div class="popup-preview-modal" data-popup-preview-modal hidden role="dialog" aria-modal="true" aria-label="Popup preview">
+  <button class="popup-preview-modal-close" type="button" aria-label="Close preview" data-close-popup-preview>×</button>
+  <div class="popup-preview-modal-content" data-popup-preview-modal-content></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/popup-editor.js') }}" defer></script>{% endblock %}

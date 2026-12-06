@@ -1,0 +1,9 @@
+EduRise schema notes
+
+The original application had no Alembic revision history. Revision 20261205_01
+is intentionally additive: it creates only the new CRM, consent, marketing and
+admin workspace tables. The original admin_user, enquiry, portfolio_project and
+newsletter_subscriber tables are not recreated or dropped. The application
+still performs create_all() on startup for compatibility with the original
+starter deployment; run `flask --app run.py db upgrade` to initialise the
+revision tracker before later schema revisions are introduced.

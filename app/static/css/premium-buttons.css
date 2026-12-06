@@ -1,0 +1,39 @@
+/* Selective premium treatment for the public-facing conversion CTAs only. */
+.button.button-premium {
+  min-height: 54px;
+  padding-inline: 24px;
+  border-radius: 3px;
+  letter-spacing: .18px;
+  box-shadow: 0 6px 18px rgba(16, 27, 45, .10);
+  transition: background .28s ease, color .28s ease, border-color .28s ease,
+              transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease;
+}
+.button.button-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 26px rgba(16, 27, 45, .17);
+}
+.button.button-premium:active {
+  transform: translateY(-1px) scale(.99);
+  box-shadow: 0 4px 11px rgba(16, 27, 45, .13);
+}
+.button.button-premium .arrow {
+  transition: transform .28s cubic-bezier(.2,.75,.25,1);
+}
+.button.button-premium:hover .arrow { transform: translate(4px, -2px); }
+.button.button-premium:focus-visible {
+  outline: 3px solid #9dbd50;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(199,233,107,.2), 0 8px 20px rgba(16,27,45,.12);
+}
+.button.button-lime.button-premium:hover { background: #d4f184; border-color: #d4f184; }
+.button.button-navy.button-premium:hover { background: #263b56; border-color: #263b56; }
+.button.button-outline.button-premium { border-radius: 3px; }
+@media (max-width: 680px) {
+  .button.button-premium { min-height: 50px; padding-inline: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button.button-premium, .button.button-premium .arrow { transition: none !important; }
+}
+
+/* Keep the fixed header CTA aligned with the existing navigation proportions. */
+.button.button-premium.header-cta { min-height: 43px; padding-inline: 17px; gap: 17px; font-size: 10px; }

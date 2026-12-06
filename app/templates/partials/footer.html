@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-brand-block">
+      <a class="brand brand-footer" href="{{ url_for('public.home') }}">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-word">{% if business_name|lower == 'edurise' %}edu<span>rise</span>{% else %}{{ business_name }}{% endif %}<small>School Digital Growth</small></span>
+      </a>
+      <p>We help schools establish a confident digital identity, connect with families and build the systems to grow.</p>
+      <span class="footer-tagline">Digital Foundations. Stronger Schools.</span>
+    </div>
+    <div class="footer-col"><h3>Explore</h3><a href="{{ url_for('public.about') }}">About {{ business_name }}</a><a href="{{ url_for('public.our_work') }}">Our Work</a><a href="{{ url_for('public.contact') }}">Contact</a><a href="{{ url_for('public.school_growth') }}">School Growth — 2027</a></div>
+    <div class="footer-col"><h3>Solutions</h3><a href="{{ url_for('public.solutions') }}#branding">School Branding</a><a href="{{ url_for('public.solutions') }}#websites">Website Development</a><a href="{{ url_for('public.solutions') }}#admissions">Admission Systems</a><a href="{{ url_for('public.solutions') }}#technology">School Technology</a></div>
+    <div class="footer-col footer-contact"><h3>Start a conversation</h3>
+      {% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}<span>Official email to be announced</span>{% endif %}
+      {% if contact_phone %}<a href="tel:{{ contact_phone|replace(' ', '') }}">{{ contact_phone }}</a>{% else %}<span>Official phone to be announced</span>{% endif %}
+      <span>{{ contact_location }}</span>
+      <div class="footer-socials">
+        {% if social_instagram %}<a href="{{ social_instagram }}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>{% endif %}
+        {% if social_facebook %}<a href="{{ social_facebook }}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>{% endif %}
+        {% if social_linkedin %}<a href="{{ social_linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>{% endif %}
+        {% if social_tiktok %}<a href="{{ social_tiktok }}" target="_blank" rel="noopener noreferrer">TikTok ↗</a>{% endif %}
+        {% if not social_instagram and not social_facebook and not social_linkedin and not social_tiktok %}<span>Official social channels to be announced</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom wrap"><span>© {{ current_year }} {{ business_name }}. All rights reserved.</span><div><a href="{{ url_for('public.privacy') }}">Privacy Policy</a><a href="{{ url_for('public.unsubscribe_newsletter') }}">Unsubscribe</a><a href="{{ url_for('public.terms') }}">Terms of Service</a></div></div>
+</footer>
+{% if whatsapp_number %}
+<a class="whatsapp-float" href="https://wa.me/{{ whatsapp_number }}?text=Hello%20EduRise%2C%20I%27d%20like%20to%20discuss%20a%20school%20project." data-whatsapp-link data-whatsapp-number="{{ whatsapp_number }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with EduRise on WhatsApp"><span class="whatsapp-icon">WA</span><span>Let's talk</span></a>
+{% endif %}

@@ -1,0 +1,19 @@
+<div class="site-popup" data-site-popup data-popup-id="{{ active_popup.id }}" data-frequency="{{ active_popup.frequency }}" hidden>
+  <div class="site-popup-backdrop" data-popup-backdrop></div>
+  <section class="site-popup-dialog{% if not active_popup.image_path %} site-popup-dialog-no-image{% endif %}" role="dialog" aria-modal="true" aria-labelledby="site-popup-title" tabindex="-1">
+    <button class="site-popup-close" type="button" aria-label="Close announcement" data-popup-close>×</button>
+    {% if active_popup.image_path %}
+      <div class="site-popup-image"><img src="{{ url_for('static', filename=active_popup.image_path) }}" alt="{{ active_popup.headline }}" loading="eager"></div>
+    {% endif %}
+    <div class="site-popup-copy">
+      <span class="site-popup-kicker"><i></i> EDURISE / ANNOUNCEMENT</span>
+      <h2 id="site-popup-title">{{ active_popup.headline }}</h2>
+      {% if active_popup.description %}<p class="site-popup-description">{{ active_popup.description }}</p>{% endif %}
+      {% if active_popup.additional_info %}<p class="site-popup-additional">{{ active_popup.additional_info }}</p>{% endif %}
+      {% if active_popup.button_text and active_popup.button_url %}
+        <a class="site-popup-action" href="{{ active_popup.button_url }}">{{ active_popup.button_text }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      <span class="site-popup-footer-mark">DIGITAL FOUNDATIONS. STRONGER SCHOOLS.</span>
+    </div>
+  </section>
+</div>
