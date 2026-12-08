@@ -37,6 +37,10 @@ def create_app(config_class=Config):
     app.register_blueprint(public_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
 
+    @app.route("/googlee3424370c0985eb2.html")
+    def google_site_verification():
+        return "google-site-verification: googlee3424370c0985eb2.html", 200, {"Content-Type": "text/plain; charset=utf-8"}
+
     @login_manager.user_loader
     def load_user(user_id):
         try:
